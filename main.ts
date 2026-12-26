@@ -12,8 +12,10 @@ import { runBars } from './vendor/makefun-bars.ts';
 import type { BarsState, OrderInput } from './vendor/makefun-bars.ts';
 
 const REBALANCE_EVERY = 6; // bars between scheduled rotations
-const BAND = 0.035; // ignore weight drift smaller than 3.5% of equity
-const MAX_IMPACT_BPS = 40n; // shrink a trade rather than pay more impact
+const BAND = 0.035; // ignore drift under 3.5% of equity: rebalancing
+// smaller moves would pay fees and pool impact for no signal gain
+const MAX_IMPACT_BPS = 40n; // shrink a trade rather than pay more than
+// 40 bps of modelled impact; the remainder can complete next rotation
 const COOLDOWN_BARS = 4; // bars a stopped-out asset stays benched
 
 // Cold-start basket (no usable history yet): majors heavy, memes light.
